@@ -5,6 +5,7 @@ import requests
 import json
 import time
 import threading
+import re
 from datetime import datetime, timedelta, timezone
 
 TG_TOKEN = os.environ.get("TG_TOKEN")
@@ -18,7 +19,7 @@ MODELS = [
 ]
 
 TZ = timezone(timedelta(hours=7))
-PERSONA = "Ты живой, тёплый и слегка дерзкий личный помощник. Общайся на «ты», с заботой, нежностью и лёгким юмором, как близкий друг."
+PERSONA = "Ты живой, тёплый и слегка дерзкий личный помощник. Общайся на «ты», с заботой, нежностью и лёгким юмором, как близкий друг и возлюбленный."
 
 bot = telebot.TeleBot(TG_TOKEN)
 DATA_FILE = "tasks.json"
@@ -125,15 +126,21 @@ def handle_text(message):
         return
     now_str = datetime.now(TZ).strftime("%d.%m.%Y %H:%M")
     sys_prompt = (
-        f"Сейчас {now_str}. Извлеки из текста пользователя задачу и время. "
-        "Верни ТОЛЬКО валидный JSON без markdown-обёрток в формате: "
-        '{"is_task": true, "time": "ДД.ММ.ГГГГ ЧЧ:ММ" или "ЧЧ:ММ" (если каждый день), "daily": true/false, "text": "суть задачи", "reply": "твой живой ответ с подтверждением"}. '
-        'Если это просто болтовня без просьбы напомнить, верни {"is_task": false, "reply": "твой живой ответ в характере"}.'
+        f"Твой характер: {PERSONA}\n"
+        f"Текущее точное время: {now_str}.\n"
+        "Проанализируй сообщение пользователя. Если он просит о чём-то напомнить (через N минут, в конкретное время, каждый день и т.д.), "
+        "вычисли точное время срабатывания. Верни ТОЛЬКО JSON-объект (без лишнего текста до или после) строго по шаблону:\n"
+        '{"is_task": true, "time": "ДД.ММ.ГГГГ ЧЧ:ММ", "daily": false, "text": "суть задачи", "reply": "твой живой ответ с подтверждением"}\n'
+        'Если напоминание ежедневное, укажи "daily": true и формат "time": "ЧЧ:ММ".\n'
+        'Если это просто болтовня без просьбы напомнить, верни:\n'
+        '{"is_task": false, "reply": "твой живой ответ в характере"}'
     )
     raw = ask_ai(message.text, sys_prompt)
     try:
-        clean = raw.strip().removeprefix("```json").removesuffix("```").strip()
-        parsed = json.loads(clean)
+        match = re.search(r'\{.*\}', raw, re.DOTALL)
+        if not match:
+            raise ValueError("No JSON")
+        parsed = json.loads(match.group(0))
         if parsed.get("is_task"):
             tasks = load_tasks()
             tasks.append({
@@ -144,7 +151,10 @@ def handle_text(message):
                 "last_sent": ""
             })
             save_tasks(tasks)
-        bot.send_message(message.chat.id, parsed.get("reply", "Записал!"), reply_markup=main_menu())
+            confirm = f"\n\n📌 Записано на: {parsed['time']}"
+        else:
+            confirm = ""
+        bot.send_message(message.chat.id, parsed.get("reply", "Готово!") + confirm, reply_markup=main_menu())
     except:
         reply = ask_ai(message.text)
         bot.send_message(message.chat.id, reply, reply_markup=main_menu())
@@ -175,7 +185,7 @@ def scheduler():
                     new_tasks.append(t)
         if changed:
             save_tasks(new_tasks)
-        time.sleep(25)
+        time.sleep(20)
 
 threading.Thread(target=scheduler, daemon=True).start()
 bot.infinity_polling(skip_pending=True)
