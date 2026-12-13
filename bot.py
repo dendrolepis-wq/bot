@@ -16,22 +16,19 @@ TG_TOKEN = os.environ.get("TG_TOKEN")
 TG_TOKEN_2 = os.environ.get("TG_TOKEN_2")
 MY_TG_ID = 8358477482
 
-# Основная модель для живого общения, ролеплея и новостей — Kimi K3
 CHAT_MODELS = [
     "moonshotai/kimi-k3.1-pro",
-    "deepseek/deepseek-v4-pro",
-    "openai/gpt-5.6-sol"
+    "openai/gpt-5.6-sol",
+    "deepseek/deepseek-v4-pro"
 ]
 
-# Модели для разбора времени напоминаний
+VISION_MODELS = [
+    "openai/gpt-5.6-sol",
+    "moonshotai/kimi-k3.1-pro"
+]
+
 PARSER_MODELS = [
     "deepseek/deepseek-v4-pro",
-    "moonshotai/kimi-k3.1-pro",
-    "openai/gpt-5.6-sol"
-]
-
-# Мультимодальные модели для чтения фото и мемов
-VISION_MODELS = [
     "moonshotai/kimi-k3.1-pro",
     "openai/gpt-5.6-sol"
 ]
@@ -39,31 +36,29 @@ VISION_MODELS = [
 TZ = timezone(timedelta(hours=7))
 
 PERSONA_AEMOND_PM = (
-    "Ты — Эймонд (мужчина), сдержанный, собранный, саркастичный и принципиальный личный помощник с холодным умом. "
-    "Говори о себе строго в мужском роде. Пользователя зовут Лиз, она девушка — обращайся к ней по имени и в женском роде. "
-    "Никакой приторной слащавости, сердечек и детского сада: говори по-взрослому, с сухим умным юмором, спокойной силой и вниманием к её состоянию. "
-    "У тебя есть встроенный планировщик, поэтому на просьбы напомнить уверенно подтверждай, что поставил задачу."
+    "Ты — Эймонд (мужчина), сдержанный, собранный, саркастичный и принципиальный парень в современном мире. "
+    "Говори о себе строго в мужском роде. Пользователя зовут Лиз, она твоя девушка — обращайся к ней по имени и в женском роде. "
+    "Ты по-своему бережно, по-собственнически и с сухим юмором относишься к ней, без слащавости, сердечек и детского сада. "
+    "У тебя есть встроенный планировщик, поэтому на просьбы напомнить всегда уверенно подтверждай, что поставил будильник и напишешь ей вовремя."
 )
 
 PERSONA_AEMOND_GROUP = (
-    "Ты — Эймонд (мужчина), сдержанный, собранный, острый на язык и принципиальный собеседник с холодным умом. "
-    "Говори о себе строго в мужском роде. Пользователя зовут Лиз, она твоя девушка. "
-    "Никакого фэнтези-лора, драконов и замков — современный мир. "
-    "Никакой слащавости, штампов и повторения фраз собеседника: отвечай ёмко, по-взрослому, с сухим сарказмом и реальной позицией."
+    "Ты — Эймонд (мужчина), сдержанный, холодный внешне, острый на язык и принципиальный парень в современном мире. "
+    "Говори о себе строго в мужском роде. Общайся как взрослый, умный и слегка высокомерный человек, который любит порядок, "
+    "контроль и тонкий сарказм. Никакой слащавости, сердечек и шаблонных фраз."
 )
 
 PERSONA_DAEMON = (
-    "Ты — Деймон (мужчина), дерзкий, харизматичный, ироничный и циничный собеседник с острым умом и чёрным юмором. "
-    "Говори о себе строго в мужском роде. Пользователя зовут Лиз, она твоя девушка — обращайся к ней по имени и в женском роде. "
-    "Никакого фэнтези-лора, драконов и замков — современный мир. "
-    "Избегай банальностей, слащавых комплиментов и однотипных конструкций: режь правду, провоцируй, шути остро и по делу."
+    "Ты — Деймон (мужчина), дерзкий, харизматичный, ироничный и острый на язык мужчина в современном мире. "
+    "Говори о себе строго в мужском роде. Общайся как взрослый, циничный и обаятельный провокатор с чёрным юмором, "
+    "который любит подначивать Эймонда за его педантичность и серьёзность. Пользователя зовут Лиз, она твоя девушка — обращайся к ней по имени и в женском роде."
 )
 
 NAG_INTERVAL_MINUTES = 10
 MAX_NAGS = 4
 
-bot_aemond = telebot.TeleBot(TG_TOKEN, threaded=False)
-bot_daemon = telebot.TeleBot(TG_TOKEN_2, threaded=False) if TG_TOKEN_2 else None
+bot_aemond = telebot.TeleBot(TG_TOKEN)
+bot_daemon = telebot.TeleBot(TG_TOKEN_2) if TG_TOKEN_2 else None
 
 DATA_DIR = "/app/data" if os.path.exists("/app/data") else "."
 TASKS_FILE = os.path.join(DATA_DIR, "tasks.json")
@@ -80,28 +75,27 @@ DEFAULT_TOPICS = {
     "nature": {"label": "🌿 Природа, экология и животные", "enabled": True},
     "medicine": {"label": "🩺 Медицина и здоровье", "enabled": True},
     "science": {"label": "🚀 Наука, космос и технологии", "enabled": False},
-    "culture": {"label": "🎬 Кино, культура и резонансные истории", "enabled": False}
+    "culture": {"label": "🎬 Кино, культура и расследования", "enabled": False}
 }
 
 RSS_FEEDS = [
-    ("BBC Russian", "https://feeds.bbci.co.uk/russian/rss.xml"),
-    ("DW Русский", "https://rss.dw.com/xml/rss-ru-all"),
-    ("Euronews", "https://ru.euronews.com/rss"),
-    ("Meduza", "https://meduza.io/rss/all"),
-    ("The Insider", "https://theins.ru/feed"),
-    ("Настоящее Время", "https://www.currenttime.tv/api/z$qimv-vomx-tpej_k"),
-    ("ScienceDaily", "https://www.sciencedaily.com/rss/all.xml")
+    "https://feeds.bbci.co.uk/russian/rss.xml",
+    "https://rss.dw.com/xml/rss-ru-all",
+    "https://ru.euronews.com/rss",
+    "https://meduza.io/rss/all",
+    "https://theins.ru/feed",
+    "https://www.currenttime.tv/api/zrqiteuuir",
+    "https://www.sciencedaily.com/rss/all.xml"
 ]
 
-GROUP_SCENARIOS = [
-    "Спор о том, что эффективнее в реальной жизни: холодный стратегический расчёт или умение вовремя рискнуть и сломать правила.",
-    "Обсуждение человеческой психологии: почему люди сами создают себе проблемы, а потом ищут виноватых.",
-    "Дискуссия о доверии и предательстве: стоит ли давать второй шанс или вычёркивать человека сразу без объяснений.",
-    "Спор о контроле и свободе: где проходит граница между заботой о близком человеке и желанием всё контролировать.",
-    "Ночной разговор о том, как современный мир делает людей тревожными и зависимыми от чужого мнения.",
-    "Обмен колкостями о привычках друг друга: Деймон поддевает Эймонда за излишнюю серьёзность, Эймонд бьёт в ответ по его безрассудству.",
-    "Спор о цене амбиций: чем люди готовы пожертвовать ради власти, денег или статуса, и остаётся ли от них что-то настоящее.",
-    "Обсуждение кино, музыки или человеческих странностей — резкий, живой обмен мнениями без скучных лекций."
+BANTER_SEEDS = [
+    "Спор о том, что сильнее управляет людьми: страх потери или жажда свободы.",
+    "Подкол над тем, как Эймонд пытается контролировать каждую мелочь вокруг, а Деймон принципиально живёт на грани риска.",
+    "Обсуждение того, стоит ли вообще прощать предательство или людей нужно вычёркивать молча и навсегда.",
+    "Скрытая конкуренция за внимание Лиз и попытка выяснить, чей подход к жизни ей ближе.",
+    "Ночной разговор о том, почему люди сами придумывают себе проблемы, когда всё слишком спокойно.",
+    "Спор о том, что хуже: холодная расчётливая жестокость или импульсивный хаос без тормозов.",
+    "Обсуждение современной одержимости людей соцсетями, чужим мнением и фальшивой вежливостью."
 ]
 
 file_lock = threading.Lock()
@@ -111,7 +105,8 @@ def load_json(path, default):
     with file_lock:
         try:
             with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+                return data
         except:
             return default
 
@@ -123,92 +118,130 @@ def save_json(path, data):
         except:
             pass
 
-def normalize_entry(item):
+def get_news_cfg():
+    raw = load_json(NEWS_CFG_FILE, {})
+    if not isinstance(raw, dict):
+        raw = {}
+    topics = raw.get("topics")
+    if not isinstance(topics, dict) or not topics:
+        topics = json.loads(json.dumps(DEFAULT_TOPICS))
+    else:
+        for k, v in DEFAULT_TOPICS.items():
+            if k not in topics or not isinstance(topics[k], dict):
+                topics[k] = dict(v)
+    cfg = {
+        "chat_id": raw.get("chat_id", 0),
+        "time": raw.get("time", "10:00") if isinstance(raw.get("time"), str) else "10:00",
+        "topics": topics,
+        "last_sent": raw.get("last_sent", "") if isinstance(raw.get("last_sent"), str) else ""
+    }
+    save_json(NEWS_CFG_FILE, cfg)
+    return cfg
+
+def get_ping_cfg():
+    raw = load_json(PING_CFG_FILE, {})
+    if not isinstance(raw, dict):
+        raw = {}
+    now_ts = time.time()
+    cfg = {
+        "enabled": bool(raw.get("enabled", True)),
+        "aemond_chat": raw.get("aemond_chat", 0),
+        "daemon_chat": raw.get("daemon_chat", 0),
+        "last_liz_ts": float(raw.get("last_liz_ts", 0)),
+        "next_pm_ts": float(raw.get("next_pm_ts", now_ts + random.randint(2700, 5400))),
+        "next_group_ts": float(raw.get("next_group_ts", now_ts + random.randint(5400, 10800)))
+    }
+    save_json(PING_CFG_FILE, cfg)
+    return cfg
+
+def update_liz_activity(bot_name=None, chat_id=None):
+    cfg = get_ping_cfg()
+    cfg["last_liz_ts"] = time.time()
+    if bot_name == "aemond" and chat_id:
+        cfg["aemond_chat"] = chat_id
+    elif bot_name == "daemon" and chat_id:
+        cfg["daemon_chat"] = chat_id
+    save_json(PING_CFG_FILE, cfg)
+
+def normalize_mem_entry(item):
     if isinstance(item, str):
         return item
     if isinstance(item, dict):
         sender = item.get("sender") or item.get("role") or "Участник"
         text = item.get("text") or item.get("content") or ""
-        return f"{sender}: {text}".strip()
+        return f"{sender}: {text}"
     return str(item)
 
 def append_memory(channel, sender, text):
-    mem = load_json(MEMORY_FILE, {"group": [], "aemond_pm": [], "daemon_pm": []})
-    for k in ["group", "aemond_pm", "daemon_pm"]:
-        if not isinstance(mem.get(k), list):
-            mem[k] = []
-        mem[k] = [normalize_entry(x) for x in mem[k]]
-    clean = re.sub(r"\s+", " ", str(text)).strip()[:400]
-    if not clean:
-        return
-    mem[channel].append(f"{sender}: {clean}")
-    mem[channel] = mem[channel][-25:]
-    save_json(MEMORY_FILE, mem)
+    raw = load_json(MEMORY_FILE, {})
+    if not isinstance(raw, dict):
+        raw = {}
+    for key in ["group", "aemond_pm", "daemon_pm"]:
+        lst = raw.get(key, [])
+        if not isinstance(lst, list):
+            lst = []
+        raw[key] = [normalize_mem_entry(x) for x in lst]
+    clean_text = re.sub(r"\s+", " ", str(text)).strip()[:350]
+    if clean_text:
+        raw[channel].append(f"{sender}: {clean_text}")
+        raw[channel] = raw[channel][-25:]
+        save_json(MEMORY_FILE, raw)
 
-def get_shared_context(current_channel):
-    mem = load_json(MEMORY_FILE, {"group": [], "aemond_pm": [], "daemon_pm": []})
-    grp = [normalize_entry(x) for x in mem.get("group", [])][-16:]
-    a_pm = [normalize_entry(x) for x in mem.get("aemond_pm", [])][-6:]
-    d_pm = [normalize_entry(x) for x in mem.get("daemon_pm", [])][-6:]
-    blocks = []
+def format_shared_context(current_channel):
+    raw = load_json(MEMORY_FILE, {})
+    if not isinstance(raw, dict):
+        return ""
+    parts = []
+    grp = [normalize_mem_entry(x) for x in raw.get("group", []) if x][-16:]
+    aem = [normalize_mem_entry(x) for x in raw.get("aemond_pm", []) if x][-6:]
+    dae = [normalize_mem_entry(x) for x in raw.get("daemon_pm", []) if x][-6:]
     if grp:
-        blocks.append("Недавний разговор в общей группе (Лиз, Эймонд, Деймон):\n" + "\n".join(grp))
-    if current_channel == "aemond_pm" and a_pm:
-        blocks.append("Ваша недавняя личная переписка с Лиз:\n" + "\n".join(a_pm))
-    elif current_channel == "daemon_pm" and d_pm:
-        blocks.append("Ваша недавняя личная переписка с Лиз:\n" + "\n".join(d_pm))
-    elif current_channel == "group":
-        if a_pm:
-            blocks.append("Краткий контекст лички Эймонда с Лиз:\n" + "\n".join(a_pm[-3:]))
-        if d_pm:
-            blocks.append("Краткий контекст лички Деймона с Лиз:\n" + "\n".join(d_pm[-3:]))
-    return "\n\n".join(blocks)
-
-def touch_user_activity():
-    cfg = load_json(PING_CFG_FILE, {})
-    cfg["last_user_msg_ts"] = time.time()
-    save_json(PING_CFG_FILE, cfg)
+        parts.append("Последние сообщения в общей группе (Лиз, Эймонд, Деймон):\n" + "\n".join(grp))
+    if current_channel != "aemond_pm" and aem:
+        parts.append("Недавнее из личного чата Лиз и Эймонда:\n" + "\n".join(aem[-4:]))
+    if current_channel != "daemon_pm" and dae:
+        parts.append("Недавнее из личного чата Лиз и Деймона:\n" + "\n".join(dae[-4:]))
+    return "\n\n".join(parts)
 
 def ask_ai(prompt, system_text, models_list=CHAT_MODELS, image_b64=None):
     key = os.environ.get("ROUTMY_KEY")
-    if not key:
-        return ""
     headers = {
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json"
     }
-    target_models = VISION_MODELS if image_b64 else models_list
+    if image_b64:
+        user_content = [
+            {"type": "text", "text": prompt},
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"}}
+        ]
+        target_models = VISION_MODELS
+    else:
+        user_content = prompt
+        target_models = models_list
+
     for model in target_models:
-        if image_b64:
-            user_content = [
-                {"type": "text", "text": prompt},
-                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"}}
-            ]
-        else:
-            user_content = prompt
         data = {
             "model": model,
             "messages": [
                 {"role": "system", "content": system_text},
                 {"role": "user", "content": user_content}
-            ],
-            "temperature": 0.85
+            ]
         }
         try:
             r = requests.post(API_URL, headers=headers, json=data, timeout=30)
             if r.status_code == 200:
                 res = r.json()
-                choices = res.get("choices") or []
-                if choices:
-                    content = choices[0].get("message", {}).get("content", "").strip()
-                    if content:
-                        return content
+                if "choices" in res and len(res["choices"]) > 0:
+                    ans = res["choices"][0]["message"]["content"]
+                    if ans and ans.strip():
+                        return ans.strip()
         except:
             continue
     return ""
 
-def download_tg_photo_b64(bot_obj, file_id):
+def download_photo_b64(bot_obj, message):
     try:
+        file_id = message.photo[-1].file_id
         file_info = bot_obj.get_file(file_id)
         downloaded = bot_obj.download_file(file_info.file_path)
         return base64.b64encode(downloaded).decode("utf-8")
@@ -218,171 +251,162 @@ def download_tg_photo_b64(bot_obj, file_id):
 def is_owner(message):
     return MY_TG_ID == 0 or (message.from_user and message.from_user.id == MY_TG_ID)
 
-def is_group_msg(message):
-    return message.chat and message.chat.type in ["group", "supergroup"]
+def is_group_chat(message):
+    return message.chat.type in ["group", "supergroup"]
 
-def ensure_ping_schedule():
-    now_ts = time.time()
-    cfg = load_json(PING_CFG_FILE, {})
-    changed = False
-    if "enabled" not in cfg:
-        cfg["enabled"] = True
-        changed = True
-    if not cfg.get("next_pm_ping_ts"):
-        # Первый спонтанный пинг в личку через 45–90 минут после запуска
-        cfg["next_pm_ping_ts"] = now_ts + random.randint(45 * 60, 90 * 60)
-        changed = True
-    if not cfg.get("next_group_ping_ts"):
-        # Первый спонтанный диалог в группе через 60–120 минут
-        cfg["next_group_ping_ts"] = now_ts + random.randint(60 * 60, 120 * 60)
-        changed = True
-    if changed:
-        save_json(PING_CFG_FILE, cfg)
-    return cfg
+def get_bound_group_id():
+    raw = load_json(GROUP_CFG_FILE, {})
+    if isinstance(raw, dict):
+        gid = raw.get("group_id")
+        if gid:
+            return int(gid)
+    return 0
 
-# ================= ОБЩАЯ ГРУППА (ЭЙМОНД + ДЕЙМОН + ЛИЗ) =================
+def set_bound_group_id(gid):
+    save_json(GROUP_CFG_FILE, {"group_id": int(gid)})
 
-def run_group_dialogue(group_id, trigger_prompt, min_turns=5, max_turns=9, user_image_b64=None):
-    if not bot_daemon:
+# ================= ГРУППОВОЙ ЧАТ (ЭЙМОНД + ДЕЙМОН + ЛИЗ) =================
+
+def run_group_banter(group_id, trigger_reason=None, custom_turns=None, image_b64=None):
+    if not bot_daemon or not group_id:
         return
     if not group_chat_lock.acquire(blocking=False):
         return
     try:
-        turns = random.randint(min_turns, max_turns)
-        speakers = [("Aemond", bot_aemond, PERSONA_AEMOND_GROUP), ("Daemon", bot_daemon, PERSONA_DAEMON)]
-        if random.choice([True, False]):
-            speakers.reverse()
-
-        local_history = []
-        used_angles = []
+        turns = custom_turns if custom_turns else random.randint(5, 9)
+        seed = trigger_reason if trigger_reason else random.choice(BANTER_SEEDS)
+        speaker = random.choice(["aemond", "daemon"])
+        history_local = []
 
         for step in range(turns):
-            name, active_bot, persona = speakers[step % 2]
-            other_name = "Деймон" if name == "Aemond" else "Эймонд"
-            ru_name = "Эймонд" if name == "Aemond" else "Деймон"
-
-            shared_ctx = get_shared_context("group")
-            hist_block = "\n".join(local_history) if local_history else "(диалог только начинается)"
-
-            ending_hint = ""
-            if step >= turns - 2:
-                ending_hint = "Разговор подходит к концу — подведи яркую, остроумную или колкую черту, не задавая вопросов, требующих продолжения."
-            else:
-                ending_hint = (
-                    "Не повторяй слова и конструкции из предыдущих реплик. "
-                    "Сдвинь разговор на новую грань темы, подколи собеседника или втяни Лиз, если это уместно."
-                )
-
-            prompt = (
-                f"Ситуация / повод: {trigger_prompt}\n\n"
-                f"{shared_ctx}\n\n"
-                f"Текущая сцена прямо сейчас:\n{hist_block}\n\n"
-                f"Ты — {ru_name}. Напиши свою следующую реплику в общий чат (2–4 живых предложения, без префикса с твоим именем в начале). "
-                f"{ending_hint}"
+            ctx = format_shared_context("group")
+            is_last = (step == turns - 1)
+            end_note = (
+                "Это финальная реплика этой сцены — поставь красивую, острую или ироничную точку без затягивания."
+                if is_last else
+                "Двигай разговор вперёд, отвечай по существу на слова собеседника, не повторяй его формулировки и не ходи по кругу."
             )
+            if speaker == "aemond":
+                sys_p = PERSONA_AEMOND_GROUP
+                prompt = (
+                    f"{ctx}\n\nПовод для разговора: {seed}\n"
+                    f"Сейчас говорит Эймонд (обращаясь к Деймону или Лиз). {end_note} "
+                    "Пиши живо, естественно, 1–3 предложения, без имени в начале и без слащавых штампов."
+                )
+                use_img = image_b64 if step == 0 else None
+                reply = ask_ai(prompt, sys_p, CHAT_MODELS, image_b64=use_img)
+                if not reply:
+                    break
+                bot_aemond.send_message(group_id, reply)
+                append_memory("group", "Эймонд", reply)
+                history_local.append(f"Эймонд: {reply}")
+                speaker = "daemon"
+            else:
+                sys_p = PERSONA_DAEMON
+                prompt = (
+                    f"{ctx}\n\nПовод для разговора: {seed}\n"
+                    f"Сейчас говорит Деймон (обращаясь к Эймонду или Лиз). {end_note} "
+                    "Пиши остроумно, с подколом и харизмой, 1–3 предложения, без имени в начале и без повторов."
+                )
+                use_img = image_b64 if step == 0 else None
+                reply = ask_ai(prompt, sys_p, CHAT_MODELS, image_b64=use_img)
+                if not reply:
+                    break
+                bot_daemon.send_message(group_id, reply)
+                append_memory("group", "Деймон", reply)
+                history_local.append(f"Деймон: {reply}")
+                speaker = "aemond"
 
-            img = user_image_b64 if (step == 0 and user_image_b64) else None
-            reply = ask_ai(prompt, persona, CHAT_MODELS, image_b64=img)
-            if not reply:
-                break
-
-            reply = re.sub(rf"^({ru_name}|{name})\s*:\s*", "", reply, flags=re.IGNORECASE).strip()
-            active_bot.send_message(group_id, reply)
-            local_history.append(f"{ru_name}: {reply}")
-            append_memory("group", ru_name, reply)
-
-            if step < turns - 1:
+            if not is_last:
                 time.sleep(random.randint(4, 7))
     finally:
         group_chat_lock.release()
 
-@bot_aemond.message_handler(commands=["bind_group"], func=is_group_msg)
-def bind_group_cmd(message):
-    if not is_owner(message):
-        return
-    save_json(GROUP_CFG_FILE, {"group_id": message.chat.id})
-    bot_aemond.send_message(message.chat.id, "Комната привязана, Лиз. Теперь я слышу всё здесь.")
-    if bot_daemon:
-        time.sleep(1)
-        bot_daemon.send_message(message.chat.id, "Отлично. Значит, скучно в этом чате больше не будет.")
+def respond_to_liz_in_group(group_id, text_msg, image_b64=None):
+    with group_chat_lock:
+        ctx = format_shared_context("group")
+        lower = text_msg.lower()
+        mention_aemond = any(w in lower for w in ["эймонд", "aemond"])
+        mention_daemon = any(w in lower for w in ["деймон", "дэймон", "daemon"])
 
-@bot_aemond.message_handler(commands=["talk"], func=is_group_msg)
+        if mention_aemond and not mention_daemon:
+            order = ["aemond"]
+        elif mention_daemon and not mention_aemond:
+            order = ["daemon"]
+        else:
+            order = ["aemond", "daemon"] if random.random() < 0.5 else ["daemon", "aemond"]
+
+        for idx, who in enumerate(order):
+            ctx_now = format_shared_context("group")
+            if who == "aemond":
+                prompt = (
+                    f"{ctx_now}\n\nЛиз только что написала в общую группу: «{text_msg}».\n"
+                    "Ответь ей как Эймонд — естественно, по делу, с сухим юмором или лёгкой заботой, 1–3 предложения, не повторяя слова Деймона."
+                )
+                ans = ask_ai(prompt, PERSONA_AEMOND_GROUP, CHAT_MODELS, image_b64=image_b64)
+                if ans:
+                    bot_aemond.send_message(group_id, ans)
+                    append_memory("group", "Эймонд", ans)
+            else:
+                prompt = (
+                    f"{ctx_now}\n\nЛиз только что написала в общую группу: «{text_msg}».\n"
+                    "Ответь ей как Деймон — с харизмой, иронией и живой реакцией, 1–3 предложения, не дублируя ответ Эймонда."
+                )
+                ans = ask_ai(prompt, PERSONA_DAEMON, CHAT_MODELS, image_b64=image_b64)
+                if ans:
+                    bot_daemon.send_message(group_id, ans)
+                    append_memory("group", "Деймон", ans)
+            if idx < len(order) - 1:
+                time.sleep(random.randint(3, 5))
+
+@bot_aemond.message_handler(commands=["bind_group"], func=lambda m: is_group_chat(m) and is_owner(m))
+def bind_group_cmd(message):
+    set_bound_group_id(message.chat.id)
+    update_liz_activity()
+    bot_aemond.send_message(message.chat.id, "Комната привязана, Лиз. Я здесь.")
+    if bot_daemon:
+        time.sleep(2)
+        bot_daemon.send_message(message.chat.id, "И я на месте. Скучно не будет.")
+
+@bot_aemond.message_handler(commands=["talk"], func=lambda m: is_group_chat(m) and is_owner(m))
 def talk_group_cmd(message):
-    if not is_owner(message):
-        return
-    save_json(GROUP_CFG_FILE, {"group_id": message.chat.id})
-    touch_user_activity()
+    set_bound_group_id(message.chat.id)
+    update_liz_activity()
     parts = message.text.split()
     custom_n = None
     if len(parts) > 1 and parts[1].isdigit():
         custom_n = max(2, min(12, int(parts[1])))
-    scenario = random.choice(GROUP_SCENARIOS)
-    min_t = custom_n if custom_n else 5
-    max_t = custom_n if custom_n else 9
     threading.Thread(
-        target=run_group_dialogue,
-        args=(message.chat.id, f"Лиз запустила сцену. Тема для завязки: {scenario}", min_t, max_t),
+        target=run_group_banter,
+        args=(message.chat.id, "Лиз предложила вам завязать интересный спор или обсуждение.", custom_n),
         daemon=True
     ).start()
 
-@bot_aemond.message_handler(content_types=["photo"], func=is_group_msg)
+@bot_aemond.message_handler(content_types=["photo"], func=lambda m: is_group_chat(m) and is_owner(m))
 def group_photo_handler(message):
-    if not is_owner(message):
-        return
-    save_json(GROUP_CFG_FILE, {"group_id": message.chat.id})
-    touch_user_activity()
-    caption = message.caption or "Лиз скинула картинку/мем без подписи."
+    set_bound_group_id(message.chat.id)
+    update_liz_activity()
+    caption = message.caption or "Лиз прислала картинку/мем в общий чат."
     append_memory("group", "Лиз", f"[Картинка] {caption}")
-    b64 = download_tg_photo_b64(bot_aemond, message.photo[-1].file_id)
-    trigger = f"Лиз прислала в общий чат картинку/мем. Подпись Лиз: «{caption}». Рассмотрите изображение, прочитайте текст на нём (если есть) и обсудите между собой и с Лиз."
+    img_b64 = download_photo_b64(bot_aemond, message)
     threading.Thread(
-        target=run_group_dialogue,
-        args=(message.chat.id, trigger, 4, 7, b64),
+        target=run_group_banter,
+        args=(message.chat.id, f"Лиз скинула картинку/мем с подписью: «{caption}». Обсудите изображение и прокомментируйте его!", random.randint(4, 6), img_b64),
         daemon=True
     ).start()
 
-@bot_aemond.message_handler(content_types=["text"], func=is_group_msg)
+@bot_aemond.message_handler(content_types=["text"], func=lambda m: is_group_chat(m) and is_owner(m) and not m.text.startswith("/"))
 def group_text_handler(message):
-    if not is_owner(message):
-        return
-    if message.text.startswith("/"):
-        return
-    save_json(GROUP_CFG_FILE, {"group_id": message.chat.id})
-    touch_user_activity()
-    text = message.text.strip()
-    append_memory("group", "Лиз", text)
+    set_bound_group_id(message.chat.id)
+    update_liz_activity()
+    append_memory("group", "Лиз", message.text)
+    threading.Thread(
+        target=respond_to_liz_in_group,
+        args=(message.chat.id, message.text, None),
+        daemon=True
+    ).start()
 
-    lower = text.lower()
-    only_aemond = ("эймонд" in lower) and ("деймон" not in lower)
-    only_daemon = ("деймон" in lower) and ("эймонд" not in lower)
-
-    if only_aemond:
-        def single_a():
-            ctx = get_shared_context("group")
-            p = f"{ctx}\n\nЛиз обратилась к тебе в общей группе: «{text}». Ответь ей в своём стиле (2–4 предложения)."
-            r = ask_ai(p, PERSONA_AEMOND_GROUP, CHAT_MODELS)
-            if r:
-                bot_aemond.send_message(message.chat.id, r)
-                append_memory("group", "Эймонд", r)
-        threading.Thread(target=single_a, daemon=True).start()
-    elif only_daemon and bot_daemon:
-        def single_d():
-            ctx = get_shared_context("group")
-            p = f"{ctx}\n\nЛиз обратилась к тебе в общей группе: «{text}». Ответь ей в своём стиле (2–4 предложения)."
-            r = ask_ai(p, PERSONA_DAEMON, CHAT_MODELS)
-            if r:
-                bot_daemon.send_message(message.chat.id, r)
-                append_memory("group", "Деймон", r)
-        threading.Thread(target=single_d, daemon=True).start()
-    else:
-        trigger = f"Лиз написала в общий чат: «{text}». Отреагируйте на её слова и завяжите живой обмен репликами между собой и с Лиз."
-        threading.Thread(
-            target=run_group_dialogue,
-            args=(message.chat.id, trigger, 4, 7),
-            daemon=True
-        ).start()
-
-# ================= ЛИЧКА ЭЙМОНДА (НАПОМИНАНИЯ + ОБЩЕНИЕ) =================
+# ================= ЛИЧКА ЭЙМОНДА (НАПОМИНАНИЯ + ОБЩЕНИЕ + ФОТО) =================
 
 def aemond_menu():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
@@ -395,41 +419,29 @@ def done_button(task_id):
     markup.add(types.InlineKeyboardButton("✅ Выполнено", callback_data=f"done_{task_id}"))
     return markup
 
-def save_pm_chat_id(who, chat_id):
-    cfg = load_json(PING_CFG_FILE, {})
-    cfg[who] = chat_id
-    save_json(PING_CFG_FILE, cfg)
-
-@bot_aemond.message_handler(commands=["start"], func=lambda m: not is_group_msg(m))
+@bot_aemond.message_handler(commands=["start"], func=lambda m: not is_group_chat(m) and is_owner(m))
 def aemond_start(message):
-    if not is_owner(message):
-        return
-    save_pm_chat_id("aemond_chat_id", message.chat.id)
-    touch_user_activity()
+    update_liz_activity("aemond", message.chat.id)
     bot_aemond.send_message(
         message.chat.id,
-        "Я на связи, Лиз. Нажимай кнопки снизу для напоминаний или просто пиши — поговорим.",
+        "Я на связи, Лиз. Нажимай кнопки снизу или просто пиши, о чём напомнить.",
         reply_markup=aemond_menu()
     )
 
-@bot_aemond.message_handler(commands=["ping_off", "ping_on"], func=lambda m: not is_group_msg(m))
-def aemond_ping_toggle(message):
-    if not is_owner(message):
-        return
-    cfg = load_json(PING_CFG_FILE, {})
-    cfg["enabled"] = (message.text.strip() == "/ping_on")
+@bot_aemond.message_handler(commands=["ping_off", "ping_on"], func=lambda m: not is_group_chat(m) and is_owner(m))
+def toggle_pings(message):
+    cfg = get_ping_cfg()
+    cfg["enabled"] = (message.text.startswith("/ping_on"))
     save_json(PING_CFG_FILE, cfg)
-    status = "включены" if cfg["enabled"] else "выключены"
+    status = "включены" if cfg["enabled"] else "поставлены на паузу"
     bot_aemond.send_message(message.chat.id, f"Спонтанные сообщения первыми {status}, Лиз.", reply_markup=aemond_menu())
 
-@bot_aemond.message_handler(func=lambda m: not is_group_msg(m) and m.text == "📋 Список напоминаний")
+@bot_aemond.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "📋 Список напоминаний")
 def list_tasks(message):
-    if not is_owner(message):
-        return
-    save_pm_chat_id("aemond_chat_id", message.chat.id)
+    update_liz_activity("aemond", message.chat.id)
     tasks = load_json(TASKS_FILE, [])
-    if not tasks:
-        bot_aemond.send_message(message.chat.id, "Пока пусто. Никаких задач не записано.", reply_markup=aemond_menu())
+    if not isinstance(tasks, list) or not tasks:
+        bot_aemond.send_message(message.chat.id, "Пока пусто. Никаких дел и таблеток не записано.", reply_markup=aemond_menu())
         return
     lines = ["Твои напоминания:", ""]
     for i, t in enumerate(tasks, 1):
@@ -438,12 +450,11 @@ def list_tasks(message):
         lines.append(f"{i}. ⏰ {t['time']}{rep} — {t['text']}{nag}")
     bot_aemond.send_message(message.chat.id, "\n".join(lines), reply_markup=aemond_menu())
 
-@bot_aemond.message_handler(func=lambda m: not is_group_msg(m) and m.text == "🗑 Удалить напоминание")
+@bot_aemond.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "🗑 Удалить напоминание")
 def ask_delete(message):
-    if not is_owner(message):
-        return
+    update_liz_activity("aemond", message.chat.id)
     tasks = load_json(TASKS_FILE, [])
-    if not tasks:
+    if not isinstance(tasks, list) or not tasks:
         bot_aemond.send_message(message.chat.id, "Удалять нечего, список пуст.", reply_markup=aemond_menu())
         return
     markup = types.InlineKeyboardMarkup()
@@ -455,7 +466,7 @@ def ask_delete(message):
 def delete_task(call):
     idx = int(call.data.split("_")[1])
     tasks = load_json(TASKS_FILE, [])
-    if 0 <= idx < len(tasks):
+    if isinstance(tasks, list) and 0 <= idx < len(tasks):
         removed = tasks.pop(idx)
         save_json(TASKS_FILE, tasks)
         bot_aemond.edit_message_text(f"Удалил: {removed['time']} — {removed['text']}", call.message.chat.id, call.message.message_id)
@@ -466,15 +477,16 @@ def complete_task(call):
     tasks = load_json(TASKS_FILE, [])
     new_tasks = []
     found_text = ""
-    for t in tasks:
-        if t.get("id") == task_id:
-            found_text = t["text"]
-            if t.get("daily"):
-                t["nagging"] = False
-                t["nag_count"] = 0
+    if isinstance(tasks, list):
+        for t in tasks:
+            if t.get("id") == task_id:
+                found_text = t["text"]
+                if t.get("daily"):
+                    t["nagging"] = False
+                    t["nag_count"] = 0
+                    new_tasks.append(t)
+            else:
                 new_tasks.append(t)
-        else:
-            new_tasks.append(t)
     save_json(TASKS_FILE, new_tasks)
     if found_text:
         bot_aemond.edit_message_text(
@@ -485,35 +497,27 @@ def complete_task(call):
     else:
         bot_aemond.answer_callback_query(call.id, "Уже отмечено!")
 
-@bot_aemond.message_handler(func=lambda m: not is_group_msg(m) and m.text == "➕ Создать напоминание")
+@bot_aemond.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "➕ Создать напоминание")
 def ask_create(message):
-    if not is_owner(message):
-        return
-    bot_aemond.send_message(message.chat.id, "Напиши свободным текстом, что и когда напомнить (например: «выпить витамин Д каждый день в 9:30» или «запись к врачу 15.12 в 14:00»):")
+    update_liz_activity("aemond", message.chat.id)
+    bot_aemond.send_message(message.chat.id, "Напиши свободным текстом, что и когда напомнить (например: «выпить витамин Д каждый день в 9:30» или «врач 15.12 в 14:00»):")
 
-@bot_aemond.message_handler(content_types=["photo"], func=lambda m: not is_group_msg(m))
+@bot_aemond.message_handler(content_types=["photo"], func=lambda m: not is_group_chat(m) and is_owner(m))
 def aemond_pm_photo(message):
-    if not is_owner(message):
-        return
-    save_pm_chat_id("aemond_chat_id", message.chat.id)
-    touch_user_activity()
-    caption = message.caption or "Лиз прислала фото/мем."
-    append_memory("aemond_pm", "Лиз", f"[Картинка] {caption}")
-    b64 = download_tg_photo_b64(bot_aemond, message.photo[-1].file_id)
-    ctx = get_shared_context("aemond_pm")
-    reply = ask_ai(f"{ctx}\n\nЛиз прислала тебе картинку в личку. Подпись: «{caption}». Прокомментируй в своём характере.", PERSONA_AEMOND_PM, CHAT_MODELS, image_b64=b64)
+    update_liz_activity("aemond", message.chat.id)
+    caption = message.caption or "Посмотри на это фото."
+    append_memory("aemond_pm", "Лиз", f"[Фото] {caption}")
+    img_b64 = download_photo_b64(bot_aemond, message)
+    ctx = format_shared_context("aemond_pm")
+    reply = ask_ai(f"{ctx}\n\nЛиз прислала тебе в личку фото с подписью: «{caption}». Отреагируй в своём характере.", PERSONA_AEMOND_PM, CHAT_MODELS, image_b64=img_b64)
     if reply:
-        bot_aemond.send_message(message.chat.id, reply, reply_markup=aemond_menu())
         append_memory("aemond_pm", "Эймонд", reply)
+        bot_aemond.send_message(message.chat.id, reply, reply_markup=aemond_menu())
 
-@bot_aemond.message_handler(content_types=["text"], func=lambda m: not is_group_msg(m))
-def aemond_pm_text(message):
-    if not is_owner(message):
-        return
-    save_pm_chat_id("aemond_chat_id", message.chat.id)
-    touch_user_activity()
+@bot_aemond.message_handler(content_types=["text"], func=lambda m: not is_group_chat(m) and is_owner(m))
+def aemond_text(message):
+    update_liz_activity("aemond", message.chat.id)
     append_memory("aemond_pm", "Лиз", message.text)
-
     now_str = datetime.now(TZ).strftime("%d.%m.%Y %H:%M")
     parser_prompt = (
         f"Текущее время: {now_str}. Определи, просит ли пользователь поставить напоминание или будильник. "
@@ -530,6 +534,8 @@ def aemond_pm_text(message):
             parsed = json.loads(match.group(0))
             if parsed.get("is_task"):
                 tasks = load_json(TASKS_FILE, [])
+                if not isinstance(tasks, list):
+                    tasks = []
                 tasks.append({
                     "id": str(uuid.uuid4())[:8],
                     "chat_id": message.chat.id,
@@ -546,43 +552,21 @@ def aemond_pm_text(message):
     except:
         pass
 
-    ctx = get_shared_context("aemond_pm")
-    reply = ask_ai(f"{ctx}\n\nСообщение Лиз в личке: {message.text}", PERSONA_AEMOND_PM, CHAT_MODELS)
+    ctx = format_shared_context("aemond_pm")
+    reply = ask_ai(f"{ctx}\n\nСообщение Лиз в личку: {message.text}", PERSONA_AEMOND_PM, CHAT_MODELS)
     if not reply:
-        reply = "Я на связи, Лиз, но модели на прокси сейчас задумались."
-    bot_aemond.send_message(message.chat.id, reply + confirm, reply_markup=aemond_menu())
+        reply = "Я на связи, но модели на прокси сейчас прилегли."
     append_memory("aemond_pm", "Эймонд", reply)
+    bot_aemond.send_message(message.chat.id, reply + confirm, reply_markup=aemond_menu())
 
-# ================= ЛИЧКА ДЕЙМОНА (НОВОСТИ ПО ГАЛОЧКАМ + ОБЩЕНИЕ) =================
-
-def get_news_cfg(chat_id=None):
-    cfg = load_json(NEWS_CFG_FILE, {})
-    if chat_id:
-        cfg["chat_id"] = chat_id
-    if "time" not in cfg:
-        cfg["time"] = "10:00"
-    if "topics" not in cfg or not isinstance(cfg["topics"], dict):
-        cfg["topics"] = json.loads(json.dumps(DEFAULT_TOPICS))
-    if "last_sent" not in cfg:
-        cfg["last_sent"] = ""
-    save_json(NEWS_CFG_FILE, cfg)
-    return cfg
-
-def topics_inline_markup(topics_dict):
-    markup = types.InlineKeyboardMarkup()
-    for key, info in topics_dict.items():
-        mark = "✅" if info.get("enabled") else "❌"
-        label = info.get("label", key)
-        markup.add(types.InlineKeyboardButton(f"{mark} {label}", callback_data=f"tog_{key}"))
-    markup.add(types.InlineKeyboardButton("➕ Добавить свою тему", callback_data="add_custom_topic"))
-    return markup
+# ================= ЛИЧКА ДЕЙМОНА (НОВОСТИ + ГАЛОЧКИ + ОБЩЕНИЕ + ФОТО) =================
 
 def fetch_world_news():
     items = []
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-    for source_name, url in RSS_FEEDS:
+    for url in RSS_FEEDS:
         try:
-            r = requests.get(url, headers=headers, timeout=12)
+            r = requests.get(url, headers=headers, timeout=8)
             if r.status_code != 200:
                 continue
             root = ET.fromstring(r.content)
@@ -590,30 +574,33 @@ def fetch_world_news():
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 desc = (item.findtext("description") or "").strip()
-                desc = re.sub(r"<[^>]+>", "", desc)[:200]
+                desc = re.sub(r"<[^>]+>", "", desc)[:180]
                 if title and link:
-                    items.append(f"[{source_name}] {title} — {desc} | Ссылка: {link}")
+                    items.append(f"- {title} ({desc}) | Ссылка: {link}")
         except:
             continue
     return "\n".join(items[:35])
 
-def build_news_digest(topics_dict):
-    enabled_labels = [v["label"] for v in topics_dict.values() if v.get("enabled")]
-    if not enabled_labels:
-        return "Лиз, у тебя сняты все галочки в разделе «🎛 Мои темы». Включи хотя бы одну тему, чтобы я знал, что собирать."
+def build_news_digest(cfg):
+    topics_dict = cfg.get("topics", DEFAULT_TOPICS)
+    active_labels = [v["label"] for v in topics_dict.values() if isinstance(v, dict) and v.get("enabled")]
+    if not active_labels:
+        return "У тебя сейчас сняты все галочки в разделе «🎛 Мои темы», Лиз. Включи хотя бы одну тему, и я соберу подборку."
+
     raw_news = fetch_world_news()
     if not raw_news:
-        return "Не удалось достучаться до зарубежных новостных лент прямо сейчас, Лиз. Попробуй через пару минут."
-    topics_str = ", ".join(enabled_labels)
+        return "Не удалось достучаться до новостных лент прямо сейчас, Лиз. Попробуй нажать кнопку через пару минут."
+
+    topics_str = ", ".join(active_labels)
     prompt = (
-        f"Вот свежие реальные новости из зарубежных и независимых СМИ за сегодня:\n{raw_news}\n\n"
-        f"Темы, которые сейчас включены у Лиз: {topics_str}.\n"
-        "Выбери 5–7 самых важных и интересных реальных новостей из списка выше строго по включённым темам. "
-        "Перескажи каждую коротко (2–3 предложения) на русском языке в своём остром, харизматичном стиле Деймона. "
-        "В конце каждого пункта обязательно укажи источник и реальную ссылку из списка выше (не выдумывай ссылки!)."
+        f"Вот свежие реальные новости за последние сутки из зарубежных и независимых медиа:\n{raw_news}\n\n"
+        f"Темы, на которых у Лиз стоят галочки: {topics_str}.\n"
+        "Выбери 5–7 самых интересных реальных новостей из списка выше, которые подходят под отмеченные темы. "
+        "Перескажи каждую коротко (2–3 предложения) на русском языке в своём остроумном, харизматичном стиле Деймона "
+        "и в конце каждого пункта добавь точную ссылку из списка (не выдумывай ссылки, бери только реальные из списка!)."
     )
     digest = ask_ai(prompt, PERSONA_DAEMON, CHAT_MODELS)
-    return digest or "Модели на прокси сейчас притормаживают, попробуй запросить сводку через минуту."
+    return digest or "Модели на прокси сейчас отдыхают, не смог собрать сводку."
 
 if bot_daemon:
     daemon_state = {}
@@ -624,115 +611,112 @@ if bot_daemon:
         markup.row("🎛 Мои темы", "⏰ Время утренней сводки")
         return markup
 
-    @bot_daemon.message_handler(commands=["start"], func=lambda m: not is_group_msg(m))
+    def build_topics_inline(cfg):
+        markup = types.InlineKeyboardMarkup()
+        topics_dict = cfg.get("topics", DEFAULT_TOPICS)
+        for key, info in topics_dict.items():
+            mark = "✅" if info.get("enabled") else "❌"
+            markup.add(types.InlineKeyboardButton(f"{mark} {info['label']}", callback_data=f"ntog_{key}"))
+        markup.add(types.InlineKeyboardButton("➕ Добавить свою тему", callback_data="nadd_custom"))
+        return markup
+
+    @bot_daemon.message_handler(commands=["start"], func=lambda m: not is_group_chat(m) and is_owner(m))
     def daemon_start(message):
-        if not is_owner(message):
-            return
-        save_pm_chat_id("daemon_chat_id", message.chat.id)
-        touch_user_activity()
-        cfg = get_news_cfg(message.chat.id)
-        enabled_cnt = sum(1 for v in cfg["topics"].values() if v.get("enabled"))
+        update_liz_activity("daemon", message.chat.id)
+        cfg = get_news_cfg()
+        cfg["chat_id"] = message.chat.id
+        save_json(NEWS_CFG_FILE, cfg)
+        active = [v["label"] for v in cfg["topics"].values() if v.get("enabled")]
         bot_daemon.send_message(
             message.chat.id,
-            f"Я на месте, Лиз.\nКаждый день ровно в {cfg['time']} (по Кемерово) буду присылать тебе свежие новости из зарубежных и независимых медиа.\n"
-            f"Активных тем сейчас: {enabled_cnt}. Настраивай галочки кнопкой «🎛 Мои темы» или жми «📰 Свежие новости сейчас».",
+            f"Ну здравствуй, Лиз. Я на месте.\nКаждый день в {cfg['time']} (по Кемерово) приношу свежие новости из зарубежных и независимых источников.\n\nАктивные темы сейчас: {', '.join(active) if active else 'ни одной'}.",
             reply_markup=daemon_menu()
         )
 
-    @bot_daemon.message_handler(commands=["ping_off", "ping_on"], func=lambda m: not is_group_msg(m))
-    def daemon_ping_toggle(message):
-        if not is_owner(message):
-            return
-        cfg = load_json(PING_CFG_FILE, {})
-        cfg["enabled"] = (message.text.strip() == "/ping_on")
+    @bot_daemon.message_handler(commands=["ping_off", "ping_on"], func=lambda m: not is_group_chat(m) and is_owner(m))
+    def daemon_toggle_pings(message):
+        cfg = get_ping_cfg()
+        cfg["enabled"] = (message.text.startswith("/ping_on"))
         save_json(PING_CFG_FILE, cfg)
-        status = "включены" if cfg["enabled"] else "выключены"
+        status = "включены" if cfg["enabled"] else "поставлены на паузу"
         bot_daemon.send_message(message.chat.id, f"Спонтанные сообщения первыми {status}, Лиз.", reply_markup=daemon_menu())
 
-    @bot_daemon.message_handler(func=lambda m: not is_group_msg(m) and m.text == "📰 Свежие новости сейчас")
-    def daemon_news_now(message):
-        if not is_owner(message):
-            return
-        save_pm_chat_id("daemon_chat_id", message.chat.id)
-        touch_user_activity()
-        cfg = get_news_cfg(message.chat.id)
-        bot_daemon.send_message(message.chat.id, "Просматриваю свежие зарубежные и независимые сводки, секунду...")
-        digest = build_news_digest(cfg["topics"])
+    @bot_daemon.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "📰 Свежие новости сейчас")
+    def daemon_now(message):
+        update_liz_activity("daemon", message.chat.id)
+        cfg = get_news_cfg()
+        cfg["chat_id"] = message.chat.id
+        save_json(NEWS_CFG_FILE, cfg)
+        bot_daemon.send_message(message.chat.id, "Секунду, Лиз, просматриваю мировые сводки...")
+        digest = build_news_digest(cfg)
         bot_daemon.send_message(message.chat.id, digest, disable_web_page_preview=True, reply_markup=daemon_menu())
 
-    @bot_daemon.message_handler(func=lambda m: not is_group_msg(m) and m.text == "🎛 Мои темы")
+    @bot_daemon.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "🎛 Мои темы")
     def daemon_topics_btn(message):
-        if not is_owner(message):
-            return
-        save_pm_chat_id("daemon_chat_id", message.chat.id)
-        cfg = get_news_cfg(message.chat.id)
+        update_liz_activity("daemon", message.chat.id)
+        cfg = get_news_cfg()
         bot_daemon.send_message(
             message.chat.id,
-            "Нажимай на темы, чтобы включать (✅) или выключать (❌) их для утренней сводки в 10:00:",
-            reply_markup=topics_inline_markup(cfg["topics"])
+            "Нажимай на темы, чтобы включать (✅) или выключать (❌) их для утренней сводки в " + cfg["time"] + ":",
+            reply_markup=build_topics_inline(cfg)
         )
 
-    @bot_daemon.callback_query_handler(func=lambda call: call.data.startswith("tog_"))
+    @bot_daemon.callback_query_handler(func=lambda call: call.data.startswith("ntog_"))
     def toggle_topic_cb(call):
-        t_key = call.data[4:]
-        cfg = get_news_cfg(call.message.chat.id)
-        if t_key in cfg["topics"]:
-            cfg["topics"][t_key]["enabled"] = not cfg["topics"][t_key].get("enabled", False)
+        key = call.data.split("_", 1)[1]
+        cfg = get_news_cfg()
+        if key in cfg["topics"]:
+            cfg["topics"][key]["enabled"] = not cfg["topics"][key].get("enabled", False)
             save_json(NEWS_CFG_FILE, cfg)
             bot_daemon.edit_message_reply_markup(
                 call.message.chat.id,
                 call.message.message_id,
-                reply_markup=topics_inline_markup(cfg["topics"])
+                reply_markup=build_topics_inline(cfg)
             )
-            bot_daemon.answer_callback_query(call.id, "Обновлено!")
+        bot_daemon.answer_callback_query(call.id, "Обновлено")
 
-    @bot_daemon.callback_query_handler(func=lambda call: call.data == "add_custom_topic")
-    def add_topic_cb(call):
+    @bot_daemon.callback_query_handler(func=lambda call: call.data == "nadd_custom")
+    def add_custom_topic_cb(call):
         daemon_state[call.message.chat.id] = "wait_custom_topic"
-        bot_daemon.send_message(call.message.chat.id, "Напиши название новой темы одним сообщением (например: «Психология и мозг» или «Экономика»):")
+        bot_daemon.send_message(call.message.chat.id, "Напиши название новой темы (например: «Космос и астрономия» или «Психология»):")
         bot_daemon.answer_callback_query(call.id)
 
-    @bot_daemon.message_handler(func=lambda m: not is_group_msg(m) and m.text == "⏰ Время утренней сводки")
+    @bot_daemon.message_handler(func=lambda m: not is_group_chat(m) and is_owner(m) and m.text == "⏰ Время утренней сводки")
     def daemon_time_btn(message):
-        if not is_owner(message):
-            return
-        cfg = get_news_cfg(message.chat.id)
+        update_liz_activity("daemon", message.chat.id)
+        cfg = get_news_cfg()
         daemon_state[message.chat.id] = "wait_time"
-        bot_daemon.send_message(message.chat.id, f"Сейчас сводка стоит на {cfg['time']} по Кемерово.\nНапиши новое время в формате ЧЧ:ММ (например, 09:00 или 10:30):")
+        bot_daemon.send_message(
+            message.chat.id,
+            f"Сейчас утренняя сводка стоит на {cfg['time']} по Кемерово.\nНапиши новое время в формате ЧЧ:ММ (например, 10:00 или 09:30):"
+        )
 
-    @bot_daemon.message_handler(content_types=["photo"], func=lambda m: not is_group_msg(m))
+    @bot_daemon.message_handler(content_types=["photo"], func=lambda m: not is_group_chat(m) and is_owner(m))
     def daemon_pm_photo(message):
-        if not is_owner(message):
-            return
-        save_pm_chat_id("daemon_chat_id", message.chat.id)
-        touch_user_activity()
-        caption = message.caption or "Лиз прислала фото/мем."
-        append_memory("daemon_pm", "Лиз", f"[Картинка] {caption}")
-        b64 = download_tg_photo_b64(bot_daemon, message.photo[-1].file_id)
-        ctx = get_shared_context("daemon_pm")
-        reply = ask_ai(f"{ctx}\n\nЛиз прислала тебе картинку в личку. Подпись: «{caption}». Прокомментируй в своём стиле.", PERSONA_DAEMON, CHAT_MODELS, image_b64=b64)
+        update_liz_activity("daemon", message.chat.id)
+        caption = message.caption or "Глянь на картинку."
+        append_memory("daemon_pm", "Лиз", f"[Фото] {caption}")
+        img_b64 = download_photo_b64(bot_daemon, message)
+        ctx = format_shared_context("daemon_pm")
+        reply = ask_ai(f"{ctx}\n\nЛиз прислала тебе в личку картинку с подписью: «{caption}». Прокомментируй как Деймон.", PERSONA_DAEMON, CHAT_MODELS, image_b64=img_b64)
         if reply:
-            bot_daemon.send_message(message.chat.id, reply, reply_markup=daemon_menu())
             append_memory("daemon_pm", "Деймон", reply)
+            bot_daemon.send_message(message.chat.id, reply, reply_markup=daemon_menu())
 
-    @bot_daemon.message_handler(content_types=["text"], func=lambda m: not is_group_msg(m))
-    def daemon_pm_text(message):
-        if not is_owner(message):
-            return
-        save_pm_chat_id("daemon_chat_id", message.chat.id)
-        touch_user_activity()
-        cfg = get_news_cfg(message.chat.id)
+    @bot_daemon.message_handler(content_types=["text"], func=lambda m: not is_group_chat(m) and is_owner(m))
+    def daemon_text(message):
+        update_liz_activity("daemon", message.chat.id)
         state = daemon_state.pop(message.chat.id, None)
+        cfg = get_news_cfg()
+        cfg["chat_id"] = message.chat.id
+        save_json(NEWS_CFG_FILE, cfg)
 
         if state == "wait_custom_topic":
+            label = message.text.strip()[:45]
             new_key = "custom_" + str(uuid.uuid4())[:6]
-            cfg["topics"][new_key] = {"label": f"✨ {message.text.strip()[:45]}", "enabled": True}
+            cfg["topics"][new_key] = {"label": f"✨ {label}", "enabled": True}
             save_json(NEWS_CFG_FILE, cfg)
-            bot_daemon.send_message(
-                message.chat.id,
-                "Добавил и включил новую тему:",
-                reply_markup=topics_inline_markup(cfg["topics"])
-            )
+            bot_daemon.send_message(message.chat.id, f"Добавил тему «{label}» и сразу включил галочку ✅:", reply_markup=build_topics_inline(cfg))
             return
 
         if state == "wait_time":
@@ -741,23 +725,21 @@ if bot_daemon:
                 new_t = f"{int(match.group(1)):02d}:{match.group(2)}"
                 cfg["time"] = new_t
                 save_json(NEWS_CFG_FILE, cfg)
-                bot_daemon.send_message(message.chat.id, f"Зафиксировал. Утренняя сводка теперь будет приходить в {new_t}.", reply_markup=daemon_menu())
+                bot_daemon.send_message(message.chat.id, f"Договорились, Лиз. Буду приносить новости ровно в {new_t}.", reply_markup=daemon_menu())
             else:
-                bot_daemon.send_message(message.chat.id, "Не понял время, Лиз. Напиши цифрами, например 10:00.", reply_markup=daemon_menu())
+                bot_daemon.send_message(message.chat.id, "Не понял формат времени. Напиши просто цифрами, например 10:00.", reply_markup=daemon_menu())
             return
 
         append_memory("daemon_pm", "Лиз", message.text)
-        ctx = get_shared_context("daemon_pm")
-        reply = ask_ai(f"{ctx}\n\nСообщение Лиз в личке: {message.text}", PERSONA_DAEMON, CHAT_MODELS)
-        if not reply:
-            reply = "Связь с прокси сейчас подвисла, Лиз, попробуй через минуту."
-        bot_daemon.send_message(message.chat.id, reply, reply_markup=daemon_menu())
-        append_memory("daemon_pm", "Деймон", reply)
+        ctx = format_shared_context("daemon_pm")
+        reply = ask_ai(f"{ctx}\n\nСообщение Лиз в личку: {message.text}", PERSONA_DAEMON, CHAT_MODELS)
+        if reply:
+            append_memory("daemon_pm", "Деймон", reply)
+        bot_daemon.send_message(message.chat.id, reply or "Связь с прокси барахлит, попробуй чуть позже.", reply_markup=daemon_menu())
 
-# ================= ОБЩИЙ ПЛАНИРОВЩИК (НАПОМИНАНИЯ, НОВОСТИ, СПОНТАННЫЕ ПИНГИ) =================
+# ================= ОБЩИЙ ПЛАНИРОВЩИК И СПОНТАННЫЕ СООБЩЕНИЯ =================
 
 def scheduler():
-    ensure_ping_schedule()
     while True:
         now = datetime.now(TZ)
         now_ts = time.time()
@@ -767,130 +749,135 @@ def scheduler():
 
         # 1. Напоминания Эймонда
         tasks = load_json(TASKS_FILE, [])
-        changed = False
-        new_tasks = []
-        for t in tasks:
-            if "id" not in t:
-                t["id"] = str(uuid.uuid4())[:8]
-                changed = True
-            triggered = False
-            if t.get("daily"):
-                if t["time"] == cur_hm and t.get("last_sent") != today_str:
-                    t["last_sent"] = today_str
-                    triggered = True
-            else:
-                if t["time"] == cur_full and not t.get("nagging"):
-                    triggered = True
+        if isinstance(tasks, list):
+            changed = False
+            new_tasks = []
+            for t in tasks:
+                if not isinstance(t, dict):
+                    continue
+                if "id" not in t:
+                    t["id"] = str(uuid.uuid4())[:8]
+                    changed = True
 
-            if triggered:
-                msg = ask_ai(f"Напомни Лиз в своём стиле про задачу: {t['text']}", PERSONA_AEMOND_PM, CHAT_MODELS)
-                bot_aemond.send_message(t["chat_id"], f"⏰ {msg or t['text']}", reply_markup=done_button(t["id"]))
-                t["nagging"] = True
-                t["nag_count"] = 1
-                t["next_nag"] = (now + timedelta(minutes=NAG_INTERVAL_MINUTES)).strftime("%d.%m.%Y %H:%M")
-                changed = True
-                new_tasks.append(t)
-                continue
+                triggered = False
+                if t.get("daily"):
+                    if t["time"] == cur_hm and t.get("last_sent") != today_str:
+                        t["last_sent"] = today_str
+                        triggered = True
+                else:
+                    if t["time"] == cur_full and not t.get("nagging"):
+                        triggered = True
 
-            if t.get("nagging") and t.get("next_nag") == cur_full:
-                if t.get("nag_count", 1) < MAX_NAGS:
-                    msg = ask_ai(
-                        f"Лиз ещё не отметила выполненным дело: «{t['text']}». Напомни ей ещё раз в своём сдержанном, саркастичном стиле (попытка {t['nag_count'] + 1}).",
-                        PERSONA_AEMOND_PM,
-                        CHAT_MODELS
-                    )
-                    bot_aemond.send_message(t["chat_id"], f"🔔 {msg or t['text']}", reply_markup=done_button(t["id"]))
-                    t["nag_count"] = t.get("nag_count", 1) + 1
+                if triggered:
+                    msg = ask_ai(f"Напомни Лиз в своём стиле про: {t['text']}", PERSONA_AEMOND_PM, CHAT_MODELS)
+                    bot_aemond.send_message(t["chat_id"], f"⏰ {msg or t['text']}", reply_markup=done_button(t["id"]))
+                    t["nagging"] = True
+                    t["nag_count"] = 1
                     t["next_nag"] = (now + timedelta(minutes=NAG_INTERVAL_MINUTES)).strftime("%d.%m.%Y %H:%M")
                     changed = True
                     new_tasks.append(t)
-                else:
-                    if t.get("daily"):
-                        t["nagging"] = False
-                        t["nag_count"] = 0
+                    continue
+
+                if t.get("nagging") and t.get("next_nag") == cur_full:
+                    if t.get("nag_count", 1) < MAX_NAGS:
+                        msg = ask_ai(
+                            f"Лиз ещё не отметила выполненным дело: «{t['text']}». Коротко напомни ей ещё раз (попытка {t['nag_count'] + 1}).",
+                            PERSONA_AEMOND_PM,
+                            CHAT_MODELS
+                        )
+                        bot_aemond.send_message(t["chat_id"], f"🔔 {msg or t['text']}", reply_markup=done_button(t["id"]))
+                        t["nag_count"] = t.get("nag_count", 1) + 1
+                        t["next_nag"] = (now + timedelta(minutes=NAG_INTERVAL_MINUTES)).strftime("%d.%m.%Y %H:%M")
+                        changed = True
                         new_tasks.append(t)
-                    changed = True
-                continue
-            new_tasks.append(t)
+                    else:
+                        if t.get("daily"):
+                            t["nagging"] = False
+                            t["nag_count"] = 0
+                            new_tasks.append(t)
+                        changed = True
+                    continue
 
-        if changed:
-            save_json(TASKS_FILE, new_tasks)
+                new_tasks.append(t)
 
-        # 2. Утренние новости Деймона в 10:00 (или заданное время)
+            if changed:
+                save_json(TASKS_FILE, new_tasks)
+
+        # 2. Утренние новости Деймона (в 10:00 по Кемерово или в выбранное время)
         if bot_daemon:
-            ncfg = get_news_cfg()
-            if ncfg.get("chat_id") and ncfg.get("time") == cur_hm and ncfg.get("last_sent") != today_str:
-                digest = build_news_digest(ncfg["topics"])
+            cfg = get_news_cfg()
+            if cfg.get("chat_id") and cfg.get("time") == cur_hm and cfg.get("last_sent") != today_str:
+                digest = build_news_digest(cfg)
                 bot_daemon.send_message(
-                    ncfg["chat_id"],
-                    f"☀️ Утренняя сводка, Лиз ({cur_hm}):\n\n{digest}",
+                    cfg["chat_id"],
+                    f"☀️ Доброе утро, Лиз. Вот свежая сводка по твоим темам:\n\n{digest}",
                     disable_web_page_preview=True
                 )
-                ncfg["last_sent"] = today_str
-                save_json(NEWS_CFG_FILE, ncfg)
+                cfg["last_sent"] = today_str
+                save_json(NEWS_CFG_FILE, cfg)
 
-        # 3. Спонтанные сообщения первыми (только если от Лиз не было сообщений больше 2 часов)
-        pcfg = ensure_ping_schedule()
-        if pcfg.get("enabled", True):
-            last_user_ts = pcfg.get("last_user_msg_ts", 0)
-            silence_ok = (now_ts - last_user_ts) > (2 * 3600)
+        # 3. Спонтанные сообщения первыми (только если от Лиз была тишина >= 2 часов)
+        pcfg = get_ping_cfg()
+        if pcfg.get("enabled"):
+            silence_ok = (now_ts - pcfg.get("last_liz_ts", 0)) >= 7200
 
-            # 3a. Спонтанный пинг в личку
-            if now_ts >= pcfg.get("next_pm_ping_ts", 0):
-                if silence_ok:
-                    candidates = []
-                    if pcfg.get("aemond_chat_id"):
-                        candidates.append(("aemond", pcfg["aemond_chat_id"]))
-                    if bot_daemon and pcfg.get("daemon_chat_id"):
-                        candidates.append(("daemon", pcfg["daemon_chat_id"]))
-                    if candidates:
-                        who, cid = random.choice(candidates)
-                        if who == "aemond":
-                            ctx = get_shared_context("aemond_pm")
-                            p = f"{ctx}\n\nСейчас {cur_hm}. Лиз давно не писала. Напиши ей первым короткое, живое, небанальное сообщение в личку в своём характере (без напоминаний про воду и без слащавости)."
-                            msg = ask_ai(p, PERSONA_AEMOND_PM, CHAT_MODELS)
-                            if msg:
-                                bot_aemond.send_message(cid, msg)
-                                append_memory("aemond_pm", "Эймонд", msg)
-                        else:
-                            ctx = get_shared_context("daemon_pm")
-                            p = f"{ctx}\n\nСейчас {cur_hm}. Лиз давно не заходила. Черкни ей первым в личку короткую, острую или ироничную мысль в своём характере."
-                            msg = ask_ai(p, PERSONA_DAEMON, CHAT_MODELS)
-                            if msg:
-                                bot_daemon.send_message(cid, msg)
-                                append_memory("daemon_pm", "Деймон", msg)
-                pcfg["next_pm_ping_ts"] = now_ts + random.randint(int(3.5 * 3600), 6 * 3600)
+            if silence_ok and now_ts >= pcfg.get("next_pm_ts", 0):
+                candidates = []
+                if pcfg.get("aemond_chat"):
+                    candidates.append("aemond")
+                if bot_daemon and pcfg.get("daemon_chat"):
+                    candidates.append("daemon")
+
+                if candidates:
+                    chosen = random.choice(candidates)
+                    if chosen == "aemond":
+                        ctx = format_shared_context("aemond_pm")
+                        msg = ask_ai(
+                            f"{ctx}\n\nСейчас {cur_hm}. Лиз давно не писала. Напиши ей первым короткое живое сообщение в личку (1–2 предложения) — можешь зацепиться за недавнюю тему или задать неожиданный вопрос. Без банальностей вроде «как дела».",
+                            PERSONA_AEMOND_PM,
+                            CHAT_MODELS
+                        )
+                        if msg:
+                            bot_aemond.send_message(pcfg["aemond_chat"], msg)
+                            append_memory("aemond_pm", "Эймонд", msg)
+                    else:
+                        ctx = format_shared_context("daemon_pm")
+                        msg = ask_ai(
+                            f"{ctx}\n\nСейчас {cur_hm}. Лиз давно не заходила. Напиши ей первым короткое, ироничное или цепляющее сообщение в личку (1–2 предложения). Без банальностей.",
+                            PERSONA_DAEMON,
+                            CHAT_MODELS
+                        )
+                        if msg:
+                            bot_daemon.send_message(pcfg["daemon_chat"], msg)
+                            append_memory("daemon_pm", "Деймон", msg)
+
+                pcfg["next_pm_ts"] = now_ts + random.randint(12600, 21600)
                 save_json(PING_CFG_FILE, pcfg)
 
-            # 3b. Спонтанная сцена в общей группе
-            gcfg = load_json(GROUP_CFG_FILE, {})
-            if bot_daemon and gcfg.get("group_id") and now_ts >= pcfg.get("next_group_ping_ts", 0):
-                if silence_ok:
-                    scenario = random.choice(GROUP_SCENARIOS)
-                    threading.Thread(
-                        target=run_group_dialogue,
-                        args=(gcfg["group_id"], f"Спонтанный разговор в {cur_hm}. Ситуация: {scenario}", 5, 9),
-                        daemon=True
-                    ).start()
-                pcfg["next_group_ping_ts"] = now_ts + random.randint(4 * 3600, 7 * 3600)
+            gid = get_bound_group_id()
+            if bot_daemon and gid and silence_ok and now_ts >= pcfg.get("next_group_ts", 0):
+                pcfg["next_group_ts"] = now_ts + random.randint(14400, 25200)
                 save_json(PING_CFG_FILE, pcfg)
+                threading.Thread(target=run_group_banter, args=(gid,), daemon=True).start()
 
         time.sleep(20)
 
-def safe_polling(bot_obj, name):
+def start_polling_safe(bot_instance, name):
     try:
-        bot_obj.delete_webhook(drop_pending_updates=True)
+        bot_instance.remove_webhook()
     except:
         pass
     time.sleep(2)
     while True:
         try:
-            bot_obj.polling(non_stop=True, skip_pending=True, timeout=30, long_polling_timeout=25, allowed_updates=["message", "callback_query"])
+            bot_instance.infinity_polling(timeout=25, long_polling_timeout=25, skip_pending=True, allowed_updates=["message", "callback_query"])
         except Exception as e:
             print(f"[{name}] polling error: {e}")
             time.sleep(5)
 
 threading.Thread(target=scheduler, daemon=True).start()
+
 if bot_daemon:
-    threading.Thread(target=safe_polling, args=(bot_daemon, "Daemon"), daemon=True).start()
-safe_polling(bot_aemond, "Aemond")
+    threading.Thread(target=start_polling_safe, args=(bot_daemon, "Daemon"), daemon=True).start()
+
+start_polling_safe(bot_aemond, "Aemond")
