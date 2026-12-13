@@ -64,7 +64,7 @@ bot_daemon = telebot.TeleBot(TG_TOKEN_2) if TG_TOKEN_2 else None
 
 DATA_DIR = "/app/data" if os.path.exists("/app/data") else "."
 TASKS_FILE = os.path.join(DATA_DIR, "tasks.json")
-NEWS_CFG_FILE = os.path.join(DATA_DIR, "news_cfg_v2.json")
+NEWS_CFG_FILE = os.path.join(DATA_DIR, "news_cfg_v3.json")
 GROUP_CFG_FILE = os.path.join(DATA_DIR, "group_cfg_v2.json")
 MEMORY_FILE = os.path.join(DATA_DIR, "shared_memory_v2.json")
 PING_CFG_FILE = os.path.join(DATA_DIR, "ping_cfg_v2.json")
