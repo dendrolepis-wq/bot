@@ -919,22 +919,30 @@ def scheduler():
             pass
         time.sleep(20)
 
-def start_polling_safe(bot_obj):
+def manual_polling_loop(bot_obj, name="bot"):
     try:
         bot_obj.remove_webhook()
     except Exception:
         pass
-    time.sleep(1)
+    offset = 0
     while True:
         try:
-            bot_obj.polling(none_stop=True, interval=1, timeout=20)
-        except Exception:
-            time.sleep(5)
+            updates = bot_obj.get_updates(offset=offset, timeout=20)
+            if isinstance(updates, list):
+                for upd in updates:
+                    offset = upd.update_id + 1
+                    try:
+                        bot_obj.process_new_updates([upd])
+                    except Exception as inner_e:
+                        print(f"[{name}] update err:", inner_e)
+        except Exception as e:
+            print(f"[{name}] poll err:", e)
+            time.sleep(3)
 
 threading.Thread(target=scheduler, daemon=True).start()
 
 if bot_daemon:
-    threading.Thread(target=start_polling_safe, args=(bot_daemon,), daemon=True).start()
+    threading.Thread(target=manual_polling_loop, args=(bot_daemon, "daemon"), daemon=True).start()
 
-start_polling_safe(bot_aemond)
+manual_polling_loop(bot_aemond, "aemond")
 
