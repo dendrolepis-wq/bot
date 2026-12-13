@@ -927,7 +927,7 @@ def start_polling_safe(bot_obj):
     time.sleep(1)
     while True:
         try:
-            bot_obj.infinity_polling(timeout=25, long_polling_timeout=25, allowed_updates=["message", "callback_query"])
+            bot_obj.polling(none_stop=True, interval=1, timeout=20)
         except Exception:
             time.sleep(5)
 
@@ -937,3 +937,4 @@ if bot_daemon:
     threading.Thread(target=start_polling_safe, args=(bot_daemon,), daemon=True).start()
 
 start_polling_safe(bot_aemond)
+
