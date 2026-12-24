@@ -17,20 +17,18 @@ TG_TOKEN_2 = os.environ.get("TG_TOKEN_2")
 MY_TG_ID = 8358477482
 
 CHAT_MODELS = [
-    "moonshotai/kimi-k3.1-pro",
-    "openai/gpt-5.6-sol",
-    "deepseek/deepseek-v4-pro"
+    "gemini-4-carbon",
+    "gemini-4-neon"
 ]
 
 VISION_MODELS = [
-    "openai/gpt-5.6-sol",
-    "moonshotai/kimi-k3.1-pro"
+    "gemini-4-carbon",
+    "gemini-4-neon"
 ]
 
 PARSER_MODELS = [
-    "deepseek/deepseek-v4-pro",
-    "moonshotai/kimi-k3.1-pro",
-    "openai/gpt-5.6-sol"
+    "gemini-4-neon",
+    "gemini-4-carbon"
 ]
 
 TZ = timezone(timedelta(hours=7))
@@ -71,7 +69,7 @@ TASKS_FILE = os.path.join(DATA_DIR, "tasks.json")
 NEWS_CFG_FILE = os.path.join(DATA_DIR, "news_cfg_v4.json")
 MEMORY_FILE = os.path.join(DATA_DIR, "shared_memory_v2.json")
 PING_CFG_FILE = os.path.join(DATA_DIR, "daily_ping_cfg.json")
-API_URL = "https://api.rout.my/v1/chat/completions"
+API_URL = "https://ddtnew.com/v1/chat/completions"
 
 DEFAULT_TOPICS = {
     "world": {"label": "🌍 Мировые события и геополитика", "enabled": True},
